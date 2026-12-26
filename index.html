@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="author" content="TaiOne">
+  <meta name="theme-color" content="#f6f4ee">
+  <meta name="description" content="MBTI Quick — free, no-login 60-question Jungian personality assessment with an 8 cognitive-function radar chart and 16×16 compatibility matrix. Works completely offline.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="MBTI Quick">
+  <meta property="og:description" content="Free, local-first 60-question Jungian assessment, 8-function radar chart, and 16×16 compatibility matrix.">
+  <title>MBTI Quick</title>
+  <!-- web:head -->
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/app-192.png">
+  <link rel="apple-touch-icon" href="./icons/app-180.png">
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./version.js"></script>
+  <script defer src="./locales.js"></script>
+  <script defer src="./mbti-data.js"></script>
+  <script defer src="./app.js"></script>
+  <script defer src="./site.js"></script>
+  <script defer src="./download.js"></script>
+  <script defer src="./versions.js"></script>
+  <!-- /web:head -->
+</head>
+<body>
+  <div class="app-shell">
+    <header class="site-header">
+      <div class="brand-group">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="12 2.5 18.7 5.3 21.5 12 18.7 18.7 12 21.5 5.3 18.7 2.5 12 5.3 5.3"/>
+            <polygon points="12 6.5 17 10 15.5 16.5 9 15 6.5 10" fill="currentColor" fill-opacity="0.16"/>
+            <circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/>
+          </svg>
+        </span>
+        <div class="brand-text">
+          <strong id="appTitle">MBTI Quick</strong>
+          <span class="meta-line" dir="ltr">
+            <small id="version"></small>
+            <small class="author-tag">by TaiOne</small>
+          </span>
+        </div>
+      </div>
+      <div class="header-actions">
+        <select id="language" aria-label="Language"></select>
+        <button id="help" type="button" class="icon-btn" aria-label="Help" aria-haspopup="dialog">?</button>
+      </div>
+    </header>
+
+    <nav class="tabs" aria-label="Sections">
+      <button id="tabProfile" type="button" class="tab-btn" data-tab="profile" aria-pressed="true">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polygon points="12 3 19.5 8 17 17.5 7 17.5 4.5 8"/>
+          <circle cx="12" cy="12" r="1.5"/>
+        </svg>
+        <span id="tabProfileLabel">Profile &amp; Radar</span>
+      </button>
+      <button id="tabTest" type="button" class="tab-btn" data-tab="test" aria-pressed="false">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="4" y="4" width="16" height="16" rx="3"/>
+          <path d="M8.5 12.2l2.3 2.3 4.7-4.8"/>
+        </svg>
+        <span id="tabTestLabel">60Q Test</span>
+        <span id="tabTestCount" class="tab-pill" dir="ltr" hidden>0/60</span>
+      </button>
+      <button id="tabCompat" type="button" class="tab-btn" data-tab="compat" aria-pressed="false">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="9.5" cy="12" r="5"/>
+          <circle cx="14.5" cy="12" r="5"/>
+        </svg>
+        <span id="tabCompatLabel">Compatibility</span>
+      </button>
+    </nav>
+
+    <main>
+      <!-- VIEW 1: Profile & 8-Function Radar -->
+      <section id="viewProfile" class="view" aria-labelledby="profileTypeCode">
+        <div class="hero-strip card">
+          <div class="hero-copy">
+            <span id="heroBadge" class="eyebrow">Free · No login · 100% local</span>
+            <p id="heroLead" class="hero-lead">60-question Jungian assessment, 8 cognitive-function radar &amp; 16×16 compatibility matrix.</p>
+          </div>
+          <div class="hero-cta">
+            <button id="heroStartBtn" type="button" class="btn btn-primary">Start 60Q Test</button>
+            <button id="heroShareBtn" type="button" class="btn btn-ghost">Share</button>
+          </div>
+        </div>
+
+        <div class="profile-grid">
+          <div class="profile-col">
+            <article class="card type-card">
+              <div class="type-card-top">
+                <span id="profileSourceTag" class="source-pill">Sample profile</span>
+                <label class="inline-field">
+                  <span id="switchTypeLabel" class="sr-only">Preview type</span>
+                  <select id="profileTypeSelect" aria-label="Preview type"></select>
+                </label>
+              </div>
+
+              <div class="type-identity">
+                <div class="type-heading">
+                  <h1 id="profileTypeCode" dir="ltr">INTJ</h1>
+                  <div class="type-names">
+                    <div id="profileTypeName" class="type-archetype">Architect</div>
+                    <div id="profileTypeTagline" class="type-tagline">Long-range systems thinker</div>
+                  </div>
+                </div>
+                <span id="profileGroupBadge" class="group-badge" dir="ltr">NT</span>
+              </div>
+
+              <p id="profileTypeSummary" class="type-summary"></p>
+              <p id="neutralNotice" class="neutral-notice" hidden></p>
+
+              <div id="stackRibbon" class="stack-ribbon" role="group" aria-label="Cognitive function stack"></div>
+
+              <div class="card-actions">
+                <button id="retakeBtn" type="button" class="btn btn-secondary">Retake Test</button>
+                <button id="gotoMatrixBtn" type="button" class="btn btn-ghost">Open 16×16 matrix</button>
+              </div>
+            </article>
+
+            <article class="card">
+              <div class="card-head">
+                <h2 id="axesTitle">Four-axis spectrum</h2>
+              </div>
+              <div id="axesList" class="axes-list"></div>
+            </article>
+
+            <article class="card">
+              <div class="traits-grid">
+                <div>
+                  <h3 id="strengthsTitle">Core strengths</h3>
+                  <ul id="strengthsList" class="clean-list"></ul>
+                </div>
+                <div>
+                  <h3 id="blindspotsTitle">Watch-outs</h3>
+                  <ul id="blindspotsList" class="clean-list"></ul>
+                </div>
+              </div>
+              <div class="env-row">
+                <span id="envTitle" class="env-label">Thrives in</span>
+                <p id="envText" class="env-text"></p>
+              </div>
+            </article>
+
+            <article class="card">
+              <div class="card-head">
+                <h2 id="quickMatchesTitle">Compatibility snapshot</h2>
+              </div>
+              <div id="quickMatches" class="quick-matches"></div>
+            </article>
+          </div>
+
+          <div class="profile-col">
+            <article class="card radar-card">
+              <div class="card-head radar-head">
+                <div>
+                  <h2 id="radarTitle">Eight cognitive functions</h2>
+                  <p id="radarHint" class="sub-hint"></p>
+                </div>
+                <label class="overlay-control">
+                  <span id="overlayLabel">Compare on radar</span>
+                  <select id="radarOverlaySelect" aria-label="Compare on radar"></select>
+                </label>
+              </div>
+
+              <div id="radarLegend" class="radar-legend" aria-hidden="true"></div>
+              <div id="radarContainer" class="radar-wrap"></div>
+
+              <div id="fnInspector" class="fn-inspector" role="region" aria-live="polite">
+                <div class="fn-inspector-head">
+                  <strong id="fnInspectorCode" dir="ltr">Ni</strong>
+                  <span id="fnInspectorRole" class="role-chip">Dominant</span>
+                  <span id="fnInspectorScore" class="score-num" dir="ltr">84</span>
+                </div>
+                <div id="fnInspectorTitle" class="fn-inspector-title"></div>
+                <p id="fnInspectorDesc" class="fn-inspector-desc"></p>
+                <p id="fnInspectorSlot" class="fn-inspector-slot"></p>
+              </div>
+
+              <div id="fnBars" class="fn-bars"></div>
+              <p id="methodologyNote" class="micro-note"></p>
+            </article>
+          </div>
+        </div>
+
+        <details id="historyPanel" class="card history-panel">
+          <summary id="historyTitle">Saved runs &amp; JSON backup</summary>
+          <div class="history-body">
+            <div class="history-toolbar">
+              <button id="exportJsonBtn" type="button" class="btn btn-secondary btn-sm">Export JSON</button>
+              <label class="btn btn-ghost btn-sm file-btn" for="importJsonInput">
+                <span id="importJsonLabel">Import JSON</span>
+                <input id="importJsonInput" type="file" accept="application/json,.json" hidden>
+              </label>
+              <button id="clearHistoryBtn" type="button" class="btn btn-danger-quiet btn-sm">Clear saved</button>
+            </div>
+            <p id="historyEmpty" class="sub-hint"></p>
+            <ul id="historyList" class="history-list"></ul>
+          </div>
+        </details>
+      </section>
+
+      <!-- VIEW 2: 60-Question Quick Assessment -->
+      <section id="viewTest" class="view" hidden aria-labelledby="testTitle">
+        <article class="card test-header-card">
+          <div class="test-top-row">
+            <div>
+              <h1 id="testTitle" class="view-title">60-Question Quick Assessment</h1>
+              <p id="testSub" class="sub-hint"></p>
+            </div>
+            <div class="mode-switch" role="group" aria-label="Display mode">
+              <button id="modeFocusBtn" type="button" class="chip-btn" aria-pressed="true">One by one</button>
+              <button id="modeBatchBtn" type="button" class="chip-btn" aria-pressed="false">5 per page</button>
+            </div>
+          </div>
+
+          <div class="progress-row">
+            <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="60" aria-valuenow="0" id="testProgressBar">
+              <div id="testProgressFill" class="progress-fill"></div>
+            </div>
+            <span id="testProgressText" class="progress-text" dir="ltr">0 / 60</span>
+          </div>
+        </article>
+
+        <div id="testStage" class="test-stage"></div>
+
+        <article class="card test-footer-card">
+          <div class="test-nav-row">
+            <button id="testPrevBtn" type="button" class="btn btn-ghost">Previous</button>
+            <button id="testJumpBtn" type="button" class="btn btn-ghost">Next unanswered</button>
+            <button id="testNextBtn" type="button" class="btn btn-secondary">Next</button>
+            <button id="testSubmitBtn" type="button" class="btn btn-primary" hidden>See my result</button>
+          </div>
+          <div class="test-util-row">
+            <span id="keyboardTip" class="micro-note">Keys: 1–5 answer · ← / → navigate</span>
+            <button id="testResetBtn" type="button" class="btn btn-danger-quiet btn-sm">Reset answers</button>
+          </div>
+        </article>
+      </section>
+
+      <!-- VIEW 3: 16×16 Compatibility Matrix -->
+      <section id="viewCompat" class="view" hidden aria-labelledby="compatTitle">
+        <article class="card">
+          <div class="card-head">
+            <div>
+              <h1 id="compatTitle" class="view-title">16×16 Compatibility Matrix</h1>
+              <p id="compatSub" class="sub-hint"></p>
+            </div>
+          </div>
+
+          <div class="pair-controls">
+            <label class="select-block">
+              <span id="pairALabel">Type A</span>
+              <select id="pairASelect" aria-label="Type A"></select>
+            </label>
+            <button id="pairSwapBtn" type="button" class="btn btn-ghost icon-swap" aria-label="Swap">⇄</button>
+            <label class="select-block">
+              <span id="pairBLabel">Type B</span>
+              <select id="pairBSelect" aria-label="Type B"></select>
+            </label>
+          </div>
+
+          <div id="pairResultCard" class="pair-result"></div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <h2 id="matrixHint" class="sub-title">Tap any cell in the 16×16 grid to inspect that pairing.</h2>
+            <div class="matrix-legend" aria-hidden="true">
+              <span class="leg-dot leg-golden"></span><span>88+</span>
+              <span class="leg-dot leg-resonance"></span><span>78+</span>
+              <span class="leg-dot leg-steady"></span><span>66+</span>
+              <span class="leg-dot leg-growth"></span><span>54+</span>
+              <span class="leg-dot leg-stretch"></span><span>&lt;54</span>
+            </div>
+          </div>
+          <div class="matrix-scroll">
+            <table id="compatMatrix" class="compat-matrix" aria-label="16 by 16 compatibility matrix"></table>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-head dir-head">
+            <h2 id="directoryTitle">16 Types Directory</h2>
+            <div id="groupFilters" class="group-filters" role="group" aria-label="Temperament groups"></div>
+          </div>
+          <div id="typesDirectory" class="types-directory"></div>
+        </article>
+      </section>
+    </main>
+
+    <footer class="page-note">
+      <p id="disclaimerText" class="micro-note"></p>
+    </footer>
+  </div>
+
+  <dialog aria-labelledby="guide">
+    <form method="dialog">
+      <h2 id="guide" data-text="help">Help</h2>
+      <button id="close" aria-label="Close">×</button>
+    </form>
+    <p id="dialogDisclaimer" class="dialog-note"></p>
+    <!-- web:install -->
+    <button id="update" type="button" data-text="checkUpdate" hidden>Check for updates and install</button>
+    <p data-text="browserUpdates"></p>
+    <span id="updateStatus" role="status"></span>
+    <a id="offline" href="./offline.html" download="mbti-test.html">
+      <span data-text="download">Download offline HTML</span> <small dir="ltr">Ctrl+S · ⌘S</small>
+    </a>
+    <p data-text="downloadHelp"></p>
+    <details id="versions">
+      <summary data-text="pastTitle">Version history</summary>
+      <div class="current-version"><span data-text="pastCurrent">Current version</span> <bdi id="activeVersion" dir="ltr"></bdi></div>
+      <p data-text="pastHint"></p>
+      <p id="versionNotice" role="status" hidden></p>
+      <ul id="pastVersions"></ul>
+      <button id="allVersions" type="button" data-text="pastAll" hidden>Show all versions</button>
+    </details>
+    <h3>iPhone / iPad</h3>
+    <p data-text="installApple"></p>
+    <h3>Android</h3>
+    <p data-text="installAndroid"></p>
+    <!-- /web:install -->
+    <footer>
+      <p data-text="author"></p>
+      <div class="footer-links">
+        <a id="feedback" href="https://peterkuo.github.io/webApps/feedback/?app=mbti-test&amp;lang=en" target="_blank" rel="noopener noreferrer" data-text="feedback">Report issue / suggestion / wish</a>
+        <a href="./LICENSE" dir="ltr">© 2026 TaiOne · MIT License</a>
+      </div>
+    </footer>
+  </dialog>
+  <div id="toast" popover="manual" role="status" aria-live="polite"></div>
+</body>
+</html>
