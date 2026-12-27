@@ -31,6 +31,7 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
 
 body {
   margin: 0;
@@ -106,16 +107,20 @@ body {
   font-size: 1.05rem;
   font-weight: 700;
   letter-spacing: -0.01em;
-  overflow-wrap: anywhere;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .meta-line {
   display: flex;
   align-items: center;
-  gap: 7px;
+  gap: 6px;
   font-size: 0.78rem;
   color: var(--ink-soft);
   font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  flex-wrap: nowrap;
 }
 
 .meta-line small { font-size: inherit; }
@@ -1339,6 +1344,25 @@ dialog form {
   gap: 10px;
   margin-bottom: 10px;
 }
+.help-lang-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+}
+.help-lang-row label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+.help-lang-row #language {
+  flex: 1 1 auto;
+  min-width: 0;
+  max-width: 14rem;
+}
 .dialog-note {
   font-size: 0.86rem;
   color: var(--ink-soft);
@@ -1411,6 +1435,7 @@ dialog summary { color: var(--accent); cursor: pointer; }
   opacity: 0;
   transition: opacity 0.18s ease;
 }
+#toast:not(:popover-open) { display: none; }
 #toast:popover-open, #toast.show { opacity: 1; }
 
 @media (max-width: 520px) {

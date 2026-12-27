@@ -67,3 +67,9 @@
 - **正式網址**：https://peterkuo.github.io/mbti-test/
 - **發布版號**：v001
 - **公關佇列**：已透過 `publish-app.mjs mbti-test --sync --queue` 投遞至 `webApps` 待合批收錄。
+
+## Wave 2 修繕紀錄（v002，2026-12-27）
+- 將 `#language` 語言選單移入「？」說明彈窗頂端（R100/R127），並設定 `.brand-text strong` 與 `.meta-line` 不斷行，根治手機頂列「16型人格測/驗」與「v001/·/Beta」三行破版（`hdrH: 89px → 44px`）。
+- 補齊 R110 `#moreApps` 回主頁連結與全 18 語系 `viewMoreApps`（同步放行於 `tools/history.mjs` 與 `tools/verify.mjs`）。
+- 補齊全域 `[hidden] { display: none !important; }` 與 `#toast:not(:popover-open) { display: none; }`。
+- 驗收：`tools/prepare-preview.mjs`（v002＋`offline.html`）、`tools/verify.mjs`（19/19 PASS）、`stability-lint.mjs mbti-test`（0 error / 0 warn）、`stability-smoke.mjs mbti-test`（8/8 gates PASS）。

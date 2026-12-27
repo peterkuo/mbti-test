@@ -45,6 +45,7 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
 
 body {
   margin: 0;
@@ -120,16 +121,20 @@ body {
   font-size: 1.05rem;
   font-weight: 700;
   letter-spacing: -0.01em;
-  overflow-wrap: anywhere;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .meta-line {
   display: flex;
   align-items: center;
-  gap: 7px;
+  gap: 6px;
   font-size: 0.78rem;
   color: var(--ink-soft);
   font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  flex-wrap: nowrap;
 }
 
 .meta-line small { font-size: inherit; }
@@ -1353,6 +1358,25 @@ dialog form {
   gap: 10px;
   margin-bottom: 10px;
 }
+.help-lang-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+}
+.help-lang-row label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+.help-lang-row #language {
+  flex: 1 1 auto;
+  min-width: 0;
+  max-width: 14rem;
+}
 .dialog-note {
   font-size: 0.86rem;
   color: var(--ink-soft);
@@ -1425,6 +1449,7 @@ dialog summary { color: var(--accent); cursor: pointer; }
   opacity: 0;
   transition: opacity 0.18s ease;
 }
+#toast:not(:popover-open) { display: none; }
 #toast:popover-open, #toast.show { opacity: 1; }
 
 @media (max-width: 520px) {
@@ -1468,7 +1493,6 @@ dialog summary { color: var(--accent); cursor: pointer; }
         </div>
       </div>
       <div class="header-actions">
-        <select id="language" aria-label="Language"></select>
         <button id="help" type="button" class="icon-btn" aria-label="Help" aria-haspopup="dialog">?</button>
       </div>
     </header>
@@ -1726,11 +1750,16 @@ dialog summary { color: var(--accent); cursor: pointer; }
       <h2 id="guide" data-text="help">Help</h2>
       <button id="close" aria-label="Close">×</button>
     </form>
+    <div class="help-lang-row">
+      <label for="language" data-text="language">Language</label>
+      <select id="language" aria-label="Language"></select>
+    </div>
     <p id="dialogDisclaimer" class="dialog-note"></p>
     <p data-text="fixedVersion"></p>
     <footer>
       <p data-text="author"></p>
       <div class="footer-links">
+        <a id="moreApps" href="https://peterkuo.github.io/webApps/" target="_blank" rel="noopener noreferrer" data-text="viewMoreApps">View more apps by TaiOne ↗</a>
         <a id="feedback" href="https://peterkuo.github.io/webApps/feedback/?app=mbti-test&amp;lang=en" target="_blank" rel="noopener noreferrer" data-text="feedback">Report issue / suggestion / wish</a>
         <details dir="ltr" lang="en"><summary>© 2026 TaiOne · MIT License</summary><pre>MIT License
 
@@ -1758,7 +1787,7 @@ SOFTWARE.</pre></details>
   </dialog>
   <div id="toast" popover="manual" role="status" aria-live="polite"></div>
 <script>
-const RELEASE = 'v001';
+const RELEASE = 'v002';
 </script>
 <script>
 'use strict';
@@ -1788,6 +1817,7 @@ const messages = {
     "fixedVersion": "The HTML file never updates itself, even online. Download it again for a newer version.",
     "author": "TaiOne sounds like Taiwan. If these little tools make your day a bit easier, I hope they’ll bring Taiwan a little closer to your heart.",
     "feedback": "Report issue / suggestion / wish",
+    "viewMoreApps": "View more apps by TaiOne ↗",
     "clear": "Clear",
     "checkUpdate": "Check for updates and install",
     "checking": "Checking…",
@@ -1819,6 +1849,7 @@ const messages = {
     "fixedVersion": "離線 HTML 即使連網也不會自動更新。想用新版時，請重新下載。",
     "author": "TaiOne，諧音「臺灣」。希望你喜歡這些小工具，也因此多喜歡臺灣一點。",
     "feedback": "回報問題／建議／敲碗",
+    "viewMoreApps": "查看 TaiOne 的其他應用程式 ↗",
     "clear": "清除",
     "checkUpdate": "檢查更新並安裝",
     "checking": "檢查中…",
@@ -1850,6 +1881,7 @@ const messages = {
     "fixedVersion": "离线 HTML 即使联网也不会自动更新。想用新版时，请重新下载。",
     "author": "TaiOne，谐音“台湾”。希望你喜欢这些小工具，也因此多喜欢台湾一点。",
     "feedback": "反馈问题／建议／许愿",
+    "viewMoreApps": "查看 TaiOne 的其他应用 ↗",
     "clear": "清除",
     "checkUpdate": "检查更新并安装",
     "checking": "检查中…",
@@ -1881,6 +1913,7 @@ const messages = {
     "fixedVersion": "HTML ファイルはオンラインでも自動更新されません。新版を使うには再度ダウンロードしてください。",
     "author": "TaiOne は「台湾」と響きが似ています。この小さなツールを気に入って、台湾のことも少し好きになってくれたらうれしいです。",
     "feedback": "不具合報告・ご提案・リクエスト",
+    "viewMoreApps": "TaiOne の他のアプリを見る ↗",
     "clear": "クリア",
     "checkUpdate": "更新を確認してインストール",
     "checking": "確認中…",
@@ -1912,6 +1945,7 @@ const messages = {
     "fixedVersion": "HTML 파일은 인터넷에 연결해도 자동으로 업데이트되지 않습니다. 새 버전은 다시 다운로드하세요.",
     "author": "TaiOne은 대만의 영어 이름인 Taiwan과 발음이 비슷해요. 이 작은 도구들이 마음에 드셨다면 대만도 조금 더 좋아해 주시면 좋겠어요.",
     "feedback": "문제 신고 / 제안 / 새 앱 요청",
+    "viewMoreApps": "TaiOne의 다른 앱 보기 ↗",
     "clear": "초기화",
     "checkUpdate": "업데이트 확인 및 설치",
     "checking": "확인 중…",
@@ -1943,6 +1977,7 @@ const messages = {
     "fixedVersion": "El archivo HTML no se actualiza automáticamente, ni siquiera con conexión. Vuelve a descargarlo para obtener una versión nueva.",
     "author": "TaiOne suena a Taiwán. Si te gustan estas pequeñas herramientas, espero que también le tomes un poco más de cariño a Taiwán.",
     "feedback": "Reportar problema / sugerencia / idea",
+    "viewMoreApps": "Ver más apps de TaiOne ↗",
     "clear": "Borrar",
     "checkUpdate": "Buscar e instalar actualizaciones",
     "checking": "Buscando…",
@@ -1974,6 +2009,7 @@ const messages = {
     "fixedVersion": "O arquivo HTML não se atualiza sozinho, mesmo com internet. Baixe-o novamente para obter uma versão mais recente.",
     "author": "TaiOne soa como Taiwan. Se você gostar destas pequenas ferramentas, espero que goste um pouquinho mais de Taiwan também.",
     "feedback": "Relatar problema / sugestão / ideia",
+    "viewMoreApps": "Ver mais apps de TaiOne ↗",
     "clear": "Limpar",
     "checkUpdate": "Verificar e instalar atualizações",
     "checking": "Verificando…",
@@ -2005,6 +2041,7 @@ const messages = {
     "fixedVersion": "Le fichier HTML ne se met jamais à jour automatiquement, même en ligne. Téléchargez-le à nouveau pour obtenir une version plus récente.",
     "author": "TaiOne se prononce presque comme Taïwan. Si ces petits outils vous plaisent, j’espère qu’ils vous feront aimer Taïwan un peu plus.",
     "feedback": "Signaler un bug / suggestion / idée",
+    "viewMoreApps": "Plus d'apps TaiOne ↗",
     "clear": "Effacer",
     "checkUpdate": "Rechercher et installer les mises à jour",
     "checking": "Vérification…",
@@ -2036,6 +2073,7 @@ const messages = {
     "fixedVersion": "Die HTML-Datei wird auch mit Internetverbindung nicht automatisch aktualisiert. Lade sie für eine neuere Version erneut herunter.",
     "author": "TaiOne klingt wie Taiwan. Wenn dir diese kleinen Helfer gefallen, hoffe ich, dass dir auch Taiwan ein wenig mehr ans Herz wächst.",
     "feedback": "Problem melden / Vorschlag / Wunsch",
+    "viewMoreApps": "Weitere Apps von TaiOne ↗",
     "clear": "Löschen",
     "checkUpdate": "Updates suchen und installieren",
     "checking": "Suche läuft…",
@@ -2067,6 +2105,7 @@ const messages = {
     "fixedVersion": "Il file HTML non si aggiorna da solo, nemmeno online. Scaricalo di nuovo per ottenere una versione più recente.",
     "author": "TaiOne suona come Taiwan. Se questi piccoli strumenti ti piacciono, spero che ti facciano amare un po’ di più anche Taiwan.",
     "feedback": "Segnala problema / suggerimento / idea",
+    "viewMoreApps": "Altre app di TaiOne ↗",
     "clear": "Azzera",
     "checkUpdate": "Cerca e installa aggiornamenti",
     "checking": "Verifica in corso…",
@@ -2098,6 +2137,7 @@ const messages = {
     "fixedVersion": "HTML-файл не обновляется автоматически даже при подключении к интернету. Чтобы получить новую версию, скачайте файл ещё раз.",
     "author": "TaiOne созвучно слову «Тайвань». Надеюсь, если вам понравятся эти маленькие инструменты, Тайвань тоже станет вам чуточку ближе.",
     "feedback": "Сообщить о проблеме / идея / пожелание",
+    "viewMoreApps": "Другие приложения TaiOne ↗",
     "clear": "Сброс",
     "checkUpdate": "Проверить и установить обновления",
     "checking": "Проверка…",
@@ -2129,6 +2169,7 @@ const messages = {
     "fixedVersion": "HTML dosyası internete bağlıyken bile otomatik olarak güncellenmez. Yeni sürüm için dosyayı yeniden indirin.",
     "author": "TaiOne, Tayvan gibi okunuyor. Umarım bu küçük araçları beğenir ve Tayvan’ı da biraz daha seversiniz.",
     "feedback": "Sorun bildir / öneri / yeni uygulama isteği",
+    "viewMoreApps": "TaiOne uygulamaları ↗",
     "clear": "Sıfırla",
     "checkUpdate": "Güncellemeleri denetle ve yükle",
     "checking": "Kontrol ediliyor…",
@@ -2160,6 +2201,7 @@ const messages = {
     "fixedVersion": "لا يتحدّث ملف HTML تلقائيًا حتى عند الاتصال بالإنترنت. نزّله مرة أخرى للحصول على إصدار أحدث.",
     "author": "يُشبه نطق TaiOne اسم تايوان. إذا أعجبتك هذه الأدوات الصغيرة، فأتمنى أن تحبّ تايوان أكثر قليلًا أيضًا.",
     "feedback": "الإبلاغ عن مشكلة / اقتراح / أمنية",
+    "viewMoreApps": "المزيد من تطبيقات TaiOne ↗",
     "clear": "مسح",
     "checkUpdate": "التحقق من التحديثات وتثبيتها",
     "checking": "جارٍ التحقّق…",
@@ -2191,6 +2233,7 @@ const messages = {
     "fixedVersion": "इंटरनेट से जुड़े होने पर भी HTML फ़ाइल अपने आप अपडेट नहीं होती। नए संस्करण के लिए इसे दोबारा डाउनलोड करें।",
     "author": "TaiOne सुनने में ताइवान जैसा लगता है। उम्मीद है कि अगर आपको ये छोटे-छोटे टूल पसंद आएँ, तो ताइवान भी थोड़ा और प्यारा लगेगा।",
     "feedback": "समस्या रिपोर्ट / सुझाव / नए ऐप का अनुरोध",
+    "viewMoreApps": "TaiOne के अन्य ऐप ↗",
     "clear": "रीसेट",
     "checkUpdate": "अपडेट देखें और इंस्टॉल करें",
     "checking": "जाँच जारी है…",
@@ -2222,6 +2265,7 @@ const messages = {
     "fixedVersion": "ইন্টারনেট সংযোগ থাকলেও HTML ফাইল নিজে থেকে আপডেট হয় না। নতুন সংস্করণের জন্য আবার ডাউনলোড করুন।",
     "author": "TaiOne নামটি শুনতে তাইওয়ানের মতো। আশা করি এই ছোট ছোট টুলগুলো আপনার ভালো লাগলে তাইওয়ানকেও আরেকটু বেশি ভালো লাগবে।",
     "feedback": "সমস্যা জানান / পরামর্শ / নতুন অ্যাপের অনুরোধ",
+    "viewMoreApps": "TaiOne-এর আরও অ্যাপ ↗",
     "clear": "মুছুন",
     "checkUpdate": "আপডেট খুঁজুন ও ইনস্টল করুন",
     "checking": "যাচাই চলছে…",
@@ -2253,6 +2297,7 @@ const messages = {
     "fixedVersion": "File HTML tidak diperbarui otomatis meskipun terhubung ke internet. Unduh lagi untuk mendapatkan versi yang lebih baru.",
     "author": "TaiOne terdengar seperti Taiwan. Jika Anda menyukai alat-alat kecil ini, semoga Anda juga makin menyukai Taiwan.",
     "feedback": "Laporkan masalah / saran / ide aplikasi",
+    "viewMoreApps": "Aplikasi TaiOne lainnya ↗",
     "clear": "Hapus",
     "checkUpdate": "Periksa dan instal pembaruan",
     "checking": "Memeriksa…",
@@ -2284,6 +2329,7 @@ const messages = {
     "fixedVersion": "Tệp HTML không tự cập nhật ngay cả khi có mạng. Hãy tải lại để dùng phiên bản mới hơn.",
     "author": "TaiOne nghe gần giống Taiwan, tên tiếng Anh của Đài Loan. Nếu bạn thích những công cụ nhỏ này, hy vọng bạn cũng sẽ yêu Đài Loan thêm một chút.",
     "feedback": "Báo lỗi / góp ý / đề xuất ứng dụng",
+    "viewMoreApps": "Ứng dụng khác của TaiOne ↗",
     "clear": "Xóa",
     "checkUpdate": "Kiểm tra và cài đặt bản cập nhật",
     "checking": "Đang kiểm tra…",
@@ -2315,6 +2361,7 @@ const messages = {
     "fixedVersion": "ไฟล์ HTML จะไม่อัปเดตอัตโนมัติแม้จะเชื่อมต่ออินเทอร์เน็ต หากต้องการเวอร์ชันใหม่ ให้ดาวน์โหลดอีกครั้ง",
     "author": "TaiOne ออกเสียงคล้ายกับคำว่าไต้หวัน ถ้าคุณชอบเครื่องมือเล็ก ๆ เหล่านี้ ก็หวังว่าคุณจะชอบไต้หวันมากขึ้นอีกนิดด้วย",
     "feedback": "แจ้งปัญหา / ข้อเสนอแนะ / ขอแอปใหม่",
+    "viewMoreApps": "แอปอื่นของ TaiOne ↗",
     "clear": "ล้าง",
     "checkUpdate": "ตรวจสอบและติดตั้งการอัปเดต",
     "checking": "กำลังตรวจสอบ…",
